@@ -39,8 +39,8 @@ class MainWindow(QMainWindow):
     def _build_sidebar(self):
         side = QFrame(); side.setObjectName('sidebar'); side.setFixedWidth(228)
         layout = QVBoxLayout(side); layout.setContentsMargins(17, 23, 17, 18); layout.setSpacing(9)
-        brand = QLabel('NEURO'); brand.setObjectName('brand')
-        sub = QLabel('A P P M A N'); sub.setObjectName('brand_sub')
+        brand = QLabel('◈  NEURO'); brand.setObjectName('brand')
+        sub = QLabel('A P P M A N   /   TECH TOOLKIT'); sub.setObjectName('brand_sub')
         layout.addWidget(brand); layout.addWidget(sub); layout.addSpacing(27)
         cap = QLabel('WORKSPACE'); cap.setObjectName('muted'); cap.setStyleSheet('font-size:10px; letter-spacing:1px; padding-left:8px;')
         layout.addWidget(cap); self.nav_buttons = {}
@@ -84,10 +84,11 @@ class MainWindow(QMainWindow):
         quick = QGridLayout(); quick.setSpacing(13)
         shortcuts = [('◈', 'Software Center', 'Install and organize applications'), ('⌘', 'Hardware Test', 'Check key PC components'), ('⚙', 'Maintenance', 'Keep Windows running smoothly'), ('⌁', 'Network Tools', 'Inspect local network status')]
         for i, (icon, title, desc_text) in enumerate(shortcuts):
-            card = QFrame(); card.setObjectName('card'); box = QVBoxLayout(card); box.setContentsMargins(16, 13, 16, 13)
-            top = QLabel(icon + '   ' + title); top.setStyleSheet('font-weight:700; font-size:14px;')
+            card = QPushButton(); card.setObjectName('shortcut'); card.setCursor(Qt.PointingHandCursor); card.setMinimumHeight(82)
+            box = QVBoxLayout(card); box.setContentsMargins(16, 12, 16, 12); box.setSpacing(6)
+            top = QLabel(icon + '   ' + title); top.setObjectName('shortcut_title')
             detail = QLabel(desc_text); detail.setObjectName('muted'); detail.setStyleSheet('font-size:11px;')
-            box.addWidget(top); box.addWidget(detail); quick.addWidget(card, i // 2, i % 2)
+            box.addWidget(top); box.addWidget(detail); card.clicked.connect(lambda checked=False, n=title: self.navigate(n)); quick.addWidget(card, i // 2, i % 2)
         layout.addLayout(quick); layout.addStretch(); return page
 
     def _system_page(self):

@@ -3,7 +3,6 @@
 Portable-first Windows technician toolkit for Windows 10 and Windows 11.
 
 ## Project specification
-
 - **Name:** NEURO APPMAN
 - **Targets:** Windows 10 and Windows 11 (64-bit recommended)
 - **Distribution:** Portable EXE / onedir
@@ -11,37 +10,40 @@ Portable-first Windows technician toolkit for Windows 10 and Windows 11.
 - **Operation:** Offline-first
 - **GUI:** Python + PySide6
 - **System inspection:** psutil + Python standard library
+- **Local catalog:** SQLite
 - **Packaging:** PyInstaller
 
 ## Phase 1 — Core System
-
-Included:
-- Dark desktop application shell
-- Sidebar navigation
-- Dashboard showing detected OS, CPU, RAM, machine name
-- System Information page
-- RAM and disk usage information
+- Dark desktop application shell and sidebar navigation
+- Dashboard with detected OS, CPU, RAM and device name
+- System Information page with RAM and disk usage
 - Refresh system information
-- Placeholder navigation for future modules
-- Portable build scripts
+
+## Phase 2 — Software Center
+- Import EXE and MSI installers into a local library
+- Import portable EXE applications
+- Import portable ZIP archives and safely extract their contents
+- Local SQLite catalog with name, category, type and file path
+- Search applications and filter by category
+- Launch portable applications
+- Run EXE/MSI installers only after explicit user confirmation
+- Read-only list of installed Windows applications from uninstall registry keys
+- Remove a catalog entry without deleting its source file
+- All catalog operations work offline
 
 ## Planned modules
-1. Software Center
-2. Driver Center
-3. Hardware Test
-4. Maintenance
-5. Network Tools
-6. Settings
+1. Driver Center
+2. Hardware Test
+3. Maintenance
+4. Network Tools
+5. Settings and backup
 
 ## Requirements
 - Windows 10 or Windows 11
 - Python 3.10–3.13 recommended for development
 - 64-bit Windows recommended
 
-The packaged application is designed to run locally. Internet is only needed to download development dependencies or optional application installers.
-
 ## Run from source
-
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -50,39 +52,22 @@ python main.py
 ```
 
 ## Build portable application
-
 ```powershell
 build.bat
 ```
-
 Output: `dist\NEURO_APPMAN\`
 
-## Project structure
-
-```text
-neuroappman/
-├── app/
-│   ├── __init__.py
-│   ├── main_window.py
-│   ├── system_info.py
-│   └── theme.py
-├── assets/
-├── scripts/
-├── .gitignore
-├── LICENSE
-├── README.md
-├── build.bat
-├── main.py
-├── requirements.txt
-└── run.bat
-```
+## Local data
+Software Center stores its SQLite catalog and imported files under `data\software_center\` next to the application. Keep this folder with the portable application when moving it to another drive or USB disk.
 
 ## Safety
-
-Phase 1 is read-only. It displays local system information and does not modify Windows settings, install drivers, uninstall applications, or delete files. Future maintenance actions will use explicit confirmation and logging.
+- System information and installed-app discovery are read-only.
+- Installers are never run automatically; the user must select one and confirm.
+- Removing an item from the catalog does not delete its source file.
+- ZIP import checks archive paths before extraction to reduce path traversal risk.
+- Only import software from sources you trust. The application does not certify installer safety.
 
 ## Roadmap
-
 - **Phase 1:** Core system and dashboard
 - **Phase 2:** Software Center
 - **Phase 3:** Driver Center and hardware diagnostics

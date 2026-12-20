@@ -31,7 +31,7 @@ Portable-first Windows technician toolkit for Windows 10 and Windows 11.
 - Remove a catalog entry without deleting its source file
 - All catalog operations work offline
 
-## Planned modules
+## Phase 3 — Hardware Test (initial module)\n- Interactive keyboard key detection\n- Full-screen solid-color display test (white, black, red, green, blue)\n- Battery charge and power-state report when supported\n- Camera device enumeration through Qt Multimedia when available\n- Short speaker test tone on Windows\n- Hardware tests run locally; visual/audio results require user confirmation\n\n## Planned modules
 1. Driver Center
 2. Hardware Test
 3. Maintenance

@@ -45,6 +45,8 @@ QPushButton#shortcut {
   border: 1px solid #2B496D; border-radius: 14px; padding: 2px;
 }
 QPushButton#shortcut:hover { background: #1D3C61; border: 1px solid #4B9BF0; }
+QPushButton#keycap { background: #142944; color: #C8D9F1; border: 1px solid #355477; border-radius: 6px; padding: 5px; font-size: 10px; font-weight: 700; }
+QPushButton#keycap[pressed="true"] { background: #176BCC; color: white; border: 1px solid #79BDFF; }
 QLabel#shortcut_title { color: #F4F8FF; font-size: 14px; font-weight: 800; }
 QScrollArea { border: none; background: transparent; }
 QProgressBar { background: #0A1322; border: 1px solid #253A57; border-radius: 5px; height: 8px; text-align: center; }

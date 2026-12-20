@@ -2,6 +2,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QMainWindow, QWidget, QHBoxLayout, QVBoxLayout, QFrame, QLabel, QPushButton, QStackedWidget, QGridLayout, QProgressBar, QMessageBox
 from app.system_info import get_system_snapshot, format_bytes
 from app.software_center import SoftwareCenterWidget
+from app.hardware_test import HardwareTestWidget
 
 NAV_ITEMS = [('⌂', 'Dashboard'), ('▣', 'System Information'), ('◈', 'Software Center'), ('▤', 'Driver Center'), ('⌘', 'Hardware Test'), ('⚙', 'Maintenance'), ('⌁', 'Network Tools'), ('☷', 'Settings')]
 
@@ -65,6 +66,7 @@ class MainWindow(QMainWindow):
         if name == 'Dashboard': return self._dashboard_page()
         if name == 'System Information': return self._system_page()
         if name == 'Software Center': return SoftwareCenterWidget(self)
+        if name == 'Hardware Test': return HardwareTestWidget(self)
         return self._placeholder_page(name)
 
     def _dashboard_page(self):

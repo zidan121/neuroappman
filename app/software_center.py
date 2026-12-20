@@ -24,7 +24,14 @@ def app_root():
 
 class PackageStore:
     def __init__(self):
-        self.root = app_root() / 'data' / 'software_center'
+        # A mounted ISO is read-only. Frozen builds therefore keep the catalog
+        # and imported packages in the user's writable LocalAppData directory.
+        # Source/development runs keep data beside the project for easy testing.
+        if getattr(sys, 'frozen', False):
+            base = Path(os.environ.get('LOCALAPPDATA', Path.home() / 'AppData' / 'Local'))
+            self.root = base / 'NEURO_APPMAN' / 'data' / 'software_center'
+        else:
+            self.root = app_root() / 'data' / 'software_center''
         self.installers = self.root / 'installers'
         self.portable = self.root / 'portable'
         self.database = self.root / 'software.db'

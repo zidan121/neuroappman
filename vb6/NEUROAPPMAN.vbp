@@ -1,5 +1,9 @@
 Type=Exe
 Form=frmMain.frm
+Form=frmSoftware.frm
+Form=frmHardware.frm
+Form=frmNetwork.frm
+Form=frmMaintenance.frm
 Module=modSystem; modSystem.bas
 Module=modNavigation; modNavigation.bas
 Startup="frmMain"

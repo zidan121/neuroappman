@@ -5,7 +5,7 @@ Portable-first Windows technician toolkit for Windows 10 and Windows 11.
 ## Project specification
 - **Name:** NEURO APPMAN
 - **Targets:** Windows 10 and Windows 11 (64-bit recommended)
-- **Distribution:** Portable EXE / onedir
+- **Distribution:** Portable EXE and mountable data ISO
 - **Design:** Dark 3D-inspired glassmorphism interface
 - **Operation:** Offline-first
 - **GUI:** Python + PySide6
@@ -31,9 +31,17 @@ Portable-first Windows technician toolkit for Windows 10 and Windows 11.
 - Remove a catalog entry without deleting its source file
 - All catalog operations work offline
 
-## Phase 3 — Hardware Test (initial module)\n- Interactive keyboard key detection\n- Full-screen solid-color display test (white, black, red, green, blue)\n- Battery charge and power-state report when supported\n- Camera device enumeration through Qt Multimedia when available\n- Short speaker test tone on Windows\n- Hardware tests run locally; visual/audio results require user confirmation\n\n## Planned modules
+## Phase 3 — Hardware Test (initial module)
+- Interactive keyboard key detection
+- Full-screen solid-color display test (white, black, red, green, blue)
+- Battery charge and power-state report when supported
+- Camera device enumeration through Qt Multimedia when available
+- Short speaker test tone on Windows
+- Hardware tests run locally; visual/audio results require user confirmation
+
+## Planned modules
 1. Driver Center
-2. Hardware Test
+2. Expand Hardware Test (camera preview, ports, Bluetooth, WiFi)
 3. Maintenance
 4. Network Tools
 5. Settings and backup
@@ -51,14 +59,25 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-## Build portable application
+## Build portable application locally
 ```powershell
 build.bat
 ```
 Output: `dist\NEURO_APPMAN\`
 
-## Local data
-Software Center stores its SQLite catalog and imported files under `data\software_center\` next to the application. Keep this folder with the portable application when moving it to another drive or USB disk.
+## Build mountable Portable ISO
+The GitHub Actions workflow builds a standalone Windows application and packages it into a mountable data ISO. This is **not a bootable operating-system image**.
+
+1. Open the repository's **Actions** tab.
+2. Select **Build NEURO APPMAN Portable ISO**.
+3. Select **Run workflow** (or wait for an automatic build after relevant source changes).
+4. Download the `NEURO_APPMAN_Portable_ISO` artifact and extract the ISO from the downloaded ZIP.
+5. In Windows 10/11, right-click the ISO and choose **Mount**.
+6. Open the virtual DVD drive and run `start_neuro.bat`.
+
+The ISO contains `App`, `Software`, `Drivers`, `Tools`, and `Docs` folders. The application runs from the mounted image and is not installed into Windows. AutoRun is not relied upon; start it manually. Windows may still show security prompts.
+
+The frozen application stores its Software Center database and imported packages in `%LOCALAPPDATA%\NEURO_APPMAN\data\software_center`, because a mounted ISO is read-only.
 
 ## Safety
 - System information and installed-app discovery are read-only.
@@ -70,7 +89,6 @@ Software Center stores its SQLite catalog and imported files under `data\softwar
 ## Roadmap
 - **Phase 1:** Core system and dashboard
 - **Phase 2:** Software Center
-- **Phase 3:** Driver Center and hardware diagnostics
-- **Phase 4:** Maintenance and network tools
-- **Phase 5:** Portable release hardening and offline package library
-- **Phase 6:** Optional bootable technician environment
+- **Phase 3:** Hardware Test (initial module)
+- **Phase 4:** Driver Center, Maintenance and Network Tools
+- **Phase 5:** Portable ISO release hardening and offline package library

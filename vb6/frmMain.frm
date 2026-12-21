@@ -1,18 +1,18 @@
 VERSION 5.00
 Begin VB.Form frmMain
    BackColor       =   &H00141414&
-   BorderStyle     =   1  'Fixed Single
+   BorderStyle     =   1
    Caption         =   "NEURO APPMAN | Windows Technician Toolkit"
    ClientHeight    =   9000
    ClientLeft      =   120
    ClientTop       =   450
    ClientWidth     =   15000
    LinkTopic       =   "Form1"
-   MaxButton       =   0   'False
-   MinButton       =   -1  'True
+   MaxButton       =   0
+   MinButton       =   -1
    ScaleHeight     =   9000
    ScaleWidth      =   15000
-   StartUpPosition =   2  'CenterScreen
+   StartUpPosition =   2
    Begin VB.Label lblStatus
       BackColor       =   &H001E1E1E&
       Caption         =   "  READY  |  LOCAL MODE  |  OFFLINE FIRST"
@@ -25,7 +25,7 @@ Begin VB.Form frmMain
    End
    Begin VB.Label lblInfo
       BackColor       =   &H00202020&
-      Caption         =   "Pilih salah satu modul di panel kiri untuk memulai."
+      Caption         =   "Dashboard sistem dan kumpulan tools teknisi Windows."
       ForeColor       =   &H00D0D0D0&
       Height          =   900
       Left            =   3900
@@ -35,7 +35,7 @@ Begin VB.Form frmMain
    End
    Begin VB.Label lblMetric3
       BackColor       =   &H00262626&
-      Caption         =   "DISK   |   Membaca..."
+      Caption         =   "DISK"
       ForeColor       =   &H00FFFFFF&
       Height          =   900
       Left            =   10800
@@ -45,7 +45,7 @@ Begin VB.Form frmMain
    End
    Begin VB.Label lblMetric2
       BackColor       =   &H00262626&
-      Caption         =   "MEMORY   |   Membaca..."
+      Caption         =   "MEMORY"
       ForeColor       =   &H00FFFFFF&
       Height          =   900
       Left            =   7350
@@ -55,7 +55,7 @@ Begin VB.Form frmMain
    End
    Begin VB.Label lblMetric1
       BackColor       =   &H00262626&
-      Caption         =   "SYSTEM   |   Windows"
+      Caption         =   "SYSTEM"
       ForeColor       =   &H00FFFFFF&
       Height          =   900
       Left            =   3900
@@ -165,6 +165,7 @@ Private Sub RefreshDashboard()
     lblMetric1.Caption = "SYSTEM  |  " & GetWindowsVersion()
     lblMetric2.Caption = "MEMORY  |  " & GetMemorySummary()
     lblMetric3.Caption = "DISK  |  " & GetSystemDriveSummary()
+    lblInfo.Caption = "Komputer: " & GetComputerName() & vbCrLf & "Processor: " & GetProcessorName()
 End Sub
 
 Private Sub ShowModule(ByVal title As String, ByVal description As String)
@@ -175,27 +176,27 @@ End Sub
 
 Private Sub cmdDashboard_Click()
     RefreshDashboard
-    ShowModule "CONTROL CENTER", "NEURO APPMAN VB6 Edition siap digunakan. Modul akan diaktifkan bertahap."
+    ShowModule "CONTROL CENTER", lblInfo.Caption
 End Sub
 
 Private Sub cmdSoftware_Click()
-    ShowModule "SOFTWARE CENTER", "Pustaka installer offline dari folder Software pada media NEURO APPMAN. Modul katalog sedang disiapkan."
+    frmSoftware.Show vbModal, Me
 End Sub
 
 Private Sub cmdHardware_Click()
-    ShowModule "HARDWARE TEST", "Rencana pengujian: keyboard, layar, baterai, kamera, speaker, WiFi, Bluetooth dan port."
+    frmHardware.Show vbModal, Me
 End Sub
 
 Private Sub cmdMaintenance_Click()
-    ShowModule "MAINTENANCE", "Tools perawatan Windows akan ditambahkan dengan konfirmasi sebelum menjalankan tindakan."
+    frmMaintenance.Show vbModal, Me
 End Sub
 
 Private Sub cmdNetwork_Click()
-    ShowModule "NETWORK TOOLS", "Informasi adapter, alamat IP, DNS, gateway dan utilitas jaringan lokal."
+    frmNetwork.Show vbModal, Me
 End Sub
 
 Private Sub cmdSettings_Click()
-    ShowModule "PENGATURAN", "Pengaturan aplikasi dan lokasi pustaka offline."
+    MsgBox "Folder installer offline: " & App.Path & "\Software" & vbCrLf & "Folder data lokal: " & Environ$("LOCALAPPDATA") & "\NEURO_APPMAN", vbInformation, "NEURO APPMAN Settings"
 End Sub
 
 Private Sub cmdExit_Click()

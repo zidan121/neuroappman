@@ -66,8 +66,12 @@ def main() -> None:
         "This is a mountable data ISO, not a bootable operating-system image.\n",
         encoding="utf-8",
     )
+    source_software = Path("Software")
+    if source_software.is_dir():
+        shutil.copytree(source_software, root / "Software", dirs_exist_ok=True)
     (root / "Software" / "README.txt").write_text(
-        "Place approved offline software packages here in future ISO builds.\n",
+        "Offline software installers are staged from the repository Software folder.\n"
+        "Only include installers you are authorized to redistribute.\n",
         encoding="utf-8",
     )
     (root / "Drivers" / "README.txt").write_text(

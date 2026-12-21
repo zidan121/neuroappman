@@ -31,7 +31,7 @@ class PackageStore:
             base = Path(os.environ.get('LOCALAPPDATA', Path.home() / 'AppData' / 'Local'))
             self.root = base / 'NEURO_APPMAN' / 'data' / 'software_center'
         else:
-            self.root = app_root() / 'data' / 'software_center''
+            self.root = app_root() / 'data' / 'software_center'
         self.installers = self.root / 'installers'
         self.portable = self.root / 'portable'
         self.database = self.root / 'software.db'

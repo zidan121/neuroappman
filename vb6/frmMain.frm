@@ -131,15 +131,15 @@ Begin VB.Form frmMain
    End
    Begin VB.Label lblBrand
       BackColor       =   &H00141414&
-      Caption         =   "NEURO" & Chr(10) & "APPMAN"
+      Caption         =   "NEURO APPMAN"
       BeginProperty Font
          Name            =   "Arial"
          Size            =   18
          Charset         =   0
          Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
+         Underline       =   0
+         Italic          =   0
+         Strikethrough   =   0
       EndProperty
       ForeColor       =   &H0080D0FF&
       Height          =   1050

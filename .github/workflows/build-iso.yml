@@ -9,6 +9,7 @@ on:
       - "app/**"
       - "requirements.txt"
       - "build_iso.py"
+      - "Software/**"
       - ".github/workflows/build-iso.yml"
 
 permissions:

@@ -35,7 +35,7 @@ jobs:
 
       - name: Build standalone Windows application
         run: |
-          python -m PyInstaller --noconfirm --clean --windowed --name NEURO_APPMAN --onedir --collect-all PySide6 --collect-all shiboken6 --hidden-import PySide6.QtMultimedia main.py
+          python -m PyInstaller --noconfirm --clean --windowed --name NEURO_APPMAN --onedir --collect-all app --collect-all PySide6 --collect-all shiboken6 --hidden-import app.software_center --hidden-import app.hardware_test --hidden-import PySide6.QtMultimedia --hidden-import PySide6.QtMultimediaWidgets main.py
 
       - name: Assemble mountable ISO
         run: python build_iso.py

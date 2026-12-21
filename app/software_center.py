@@ -9,6 +9,7 @@ from datetime import datetime
 from pathlib import Path
 
 from PySide6.QtCore import Qt
+from app.offline_library import OfflineSoftwareWidget
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QFrame, QLabel, QPushButton,
     QLineEdit, QComboBox, QTableWidget, QTableWidgetItem, QHeaderView,
@@ -208,6 +209,8 @@ class SoftwareCenterWidget(QWidget):
         actions.addWidget(add_installer); actions.addWidget(add_portable); actions.addStretch(); actions.addWidget(launch); actions.addWidget(remove)
         library_layout.addLayout(actions)
         self.tabs.addTab(library, 'Koleksi Lokal')
+        self.offline_library = OfflineSoftwareWidget(self)
+        self.tabs.addTab(self.offline_library, 'Installer ISO Offline')
         installed = QWidget(); installed_layout = QVBoxLayout(installed); installed_layout.setContentsMargins(8, 12, 8, 8)
         installed_bar = QHBoxLayout()
         note = QLabel('Daftar aplikasi terdeteksi dari Windows Registry (hanya baca).'); note.setObjectName('muted')
